@@ -8,11 +8,15 @@
 machine_vision/
 ├── README.md
 ├── .gitignore
-├── work1/                 # 第一次作业：基于 OpenCV 的目标计数
+├── work1/                 # 第一次作业：目标计数
 │   ├── Project1/          # 回形针计数
 │   ├── Project2/          # 硬币计数
 │   └── Project3/          # 孔洞计数
-└── work2/                 # 第二次作业（待完成）
+└── work2/                 # 第二次作业：边缘/直线检测与图像校正
+    ├── Project1/          # 霍夫直线检测（2 条长边）
+    ├── Project2/          # 霍夫直线检测（5 条边）
+    ├── Project3/          # 倾斜照片回正
+    └── Project4/          # 斜拍书本回正
 ```
 
 ## work1 —— 目标计数（连通域分析）
@@ -26,6 +30,19 @@ machine_vision/
 | Project3 | 孔洞计数 | `3.png` | `result.png` | Otsu 反二值化 + 开运算 + 长宽比/填充率筛选圆形孔 |
 
 每个 `ProjectX` 目录自包含：`main.cpp`（源码）、输入图片、`result.png`（运行结果）。
+
+## work2 —— 边缘/直线检测与图像校正
+
+四个项目均使用 **OpenCV（C++）**，涵盖边缘检测、霍夫直线检测和透视校正。
+
+| 项目 | 任务 | 输入图 | 结果图 | 主要方法 |
+|------|------|--------|--------|----------|
+| Project1 | 霍夫直线检测（2 条长边） | `3916.jpg` | `result.png` | 放大 + Canny + HoughLines 找两条平行长边 |
+| Project2 | 霍夫直线检测（5 条边） | `3916.jpg` | `result.png` | Canny + HoughLinesP + 共线合并 + 取最长 5 条 |
+| Project3 | 倾斜照片回正 | `3914.png` | `result.png` | 反向阈值 + 最大轮廓 + minAreaRect + 透视变换 |
+| Project4 | 斜拍书本回正 | `4.jpg` | `result.png` | HSV 蓝色分割 + 凸包 + 多边形逼近 + 透视变换 |
+
+每个 `ProjectX` 目录自包含：`main.cpp`（源码）、输入图片、`result.png`（结果）以及中间过程图（`edges.png` / `mask.png`）。
 
 ## 运行方式
 
