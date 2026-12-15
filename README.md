@@ -12,11 +12,15 @@ machine_vision/
 │   ├── Project1/          # 回形针计数
 │   ├── Project2/          # 硬币计数
 │   └── Project3/          # 孔洞计数
-└── work2/                 # 第二次作业：边缘/直线检测与图像校正
-    ├── Project1/          # 霍夫直线检测（2 条长边）
-    ├── Project2/          # 霍夫直线检测（5 条边）
-    ├── Project3/          # 倾斜照片回正
-    └── Project4/          # 斜拍书本回正
+├── work2/                 # 第二次作业：边缘/直线检测与图像校正
+│   ├── Project1/          # 霍夫直线检测（2 条长边）
+│   ├── Project2/          # 霍夫直线检测（5 条边）
+│   ├── Project3/          # 倾斜照片回正
+│   └── Project4/          # 斜拍书本回正
+└── work3/                 # 第三次作业：图像增强
+    ├── Project1/          # gamma 矫正（遍历法 + 查表法）
+    ├── Project2/          # 直方图均衡（3 通道）
+    └── Project3/          # gamma 矫正提取隐藏信息
 ```
 
 ## work1 —— 目标计数（连通域分析）
@@ -43,6 +47,18 @@ machine_vision/
 | Project4 | 斜拍书本回正 | `4.jpg` | `result.png` | HSV 蓝色分割 + 凸包 + 多边形逼近 + 透视变换 |
 
 每个 `ProjectX` 目录自包含：`main.cpp`（源码）、输入图片、`result.png`（结果）以及中间过程图（`edges.png` / `mask.png`）。
+
+## work3 —— 图像增强（gamma 矫正 / 直方图均衡）
+
+三个项目均使用 **OpenCV（C++）**，涵盖 gamma 矫正和直方图均衡。
+
+| 项目 | 任务 | 输入图 | 结果图 | 主要方法 |
+|------|------|--------|--------|----------|
+| Project1 | gamma 矫正 | `work1picture.png` | `result_direct.png` / `result_lut.png` | 遍历法 + 查表法（LUT），并验证两者结果一致 |
+| Project2 | 直方图均衡（3 通道） | `work2picture.png` | `result_bgr.png` / `result_hsv.png` | BGR 三通道分别均衡 + HSV 均衡 V 通道 |
+| Project3 | gamma 矫正提取隐藏信息 | `work3picture.png` | `result.png` | gamma 提亮（γ=0.4）揭示隐藏文字 |
+
+每个 `ProjectX` 目录自包含：`main.cpp`（源码）、输入图片、结果图。
 
 ## 运行方式
 
